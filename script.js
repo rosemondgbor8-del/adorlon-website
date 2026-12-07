@@ -76,7 +76,7 @@ try { savedTheme = localStorage.getItem("adorlon-theme") || "light"; } catch (_)
 
 function updateLogoAssets(theme) {
   document.querySelectorAll(".theme-logo, .watermark-image").forEach((img) => {
-    const lightSrc = img.dataset.lightSrc || "assets/adorlon-logo-transparent.png";
+    const lightSrc = img.dataset.lightSrc || img.getAttribute("src");
     const darkSrc = img.dataset.darkSrc || "assets/adorlon-logo-dark.png";
     img.src = theme === "dark" ? darkSrc : lightSrc;
   });
