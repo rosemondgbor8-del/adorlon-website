@@ -2,11 +2,16 @@
 .division-page{padding-top:86px}
 .division-hero{position:relative;isolation:isolate;overflow:hidden;min-height:550px;padding:100px 10% 95px;background:linear-gradient(120deg,#f5f6fb 0%,#e9edf6 70%,#e5e9f5 100%);color:var(--navy)}
 .division-hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(55,62,104,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(55,62,104,.045) 1px,transparent 1px);background-size:86px 86px}
+
+/* Full supplied brand artwork, matching the subtle animated V7 watermark */
+.division-watermark{position:absolute;z-index:0;pointer-events:none;width:clamp(220px,25vw,330px);right:6%;top:25%;opacity:.105;animation:logo-bounce 3.6s ease-in-out infinite}
+.division-watermark .watermark-image{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:1536/559}
+body[data-theme="dark"] .division-watermark{opacity:.14}
 .page-overline{margin:25px 0 15px;color:#77718f;font-size:10px;font-weight:700;letter-spacing:.17em}
 .division-hero h1{position:relative;z-index:1;max-width:850px;margin:0 0 22px;font-size:clamp(48px,7vw,82px);line-height:1.14;letter-spacing:-.06em;font-weight:650}
 .division-hero h1 em{font-style:normal;color:var(--purple)}
 .page-lead{position:relative;z-index:1;max-width:590px;margin:0 0 30px;color:#5d6379;font-size:15px;line-height:1.9}
-.division-hero .button{position:relative;z-index:2}
+.division-hero .button{position:relative;z-index:2}.division-hero>.section-kicker,.division-hero>.page-overline,.division-hero>h1,.division-hero>.page-lead{position:relative;z-index:1}
 .page-mark{position:absolute;right:10%;bottom:35px;color:rgba(114,88,214,.09);font:800 clamp(110px,18vw,220px)/1 var(--display);letter-spacing:-.1em;pointer-events:none}
 .page-content{padding:105px 10% 115px;background:var(--paper)}
 .page-intro{display:grid;grid-template-columns:1fr 1fr;column-gap:9%;align-items:start;margin-bottom:48px}
@@ -39,7 +44,7 @@ body[data-theme="dark"] .page-band>p:not(.section-kicker){color:#b7b5c9}
 @media(max-width:760px){
 .division-page{padding-top:72px}
 .division-hero{min-height:560px;padding:88px 7% 80px}
-.division-hero h1{font-size:clamp(43px,10vw,62px);line-height:1.2}
+.division-hero h1{font-size:clamp(43px,10vw,62px);line-height:1.2}.division-watermark{width:190px;right:2%;top:15%;opacity:.075}body[data-theme="dark"] .division-watermark{opacity:.11}
 .page-lead{font-size:14px}
 .page-mark{right:6%;bottom:20px;font-size:125px}
 .page-content{padding:78px 7% 85px}
