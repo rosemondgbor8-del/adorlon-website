@@ -1,0 +1,53 @@
+/* Dedicated division pages — extends the approved V7 visual system */
+.division-page{padding-top:86px}
+.division-hero{position:relative;isolation:isolate;overflow:hidden;min-height:550px;padding:100px 10% 95px;background:linear-gradient(120deg,#f5f6fb 0%,#e9edf6 70%,#e5e9f5 100%);color:var(--navy)}
+.division-hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(55,62,104,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(55,62,104,.045) 1px,transparent 1px);background-size:86px 86px}
+.page-overline{margin:25px 0 15px;color:#77718f;font-size:10px;font-weight:700;letter-spacing:.17em}
+.division-hero h1{position:relative;z-index:1;max-width:850px;margin:0 0 22px;font-size:clamp(48px,7vw,82px);line-height:1.14;letter-spacing:-.06em;font-weight:650}
+.division-hero h1 em{font-style:normal;color:var(--purple)}
+.page-lead{position:relative;z-index:1;max-width:590px;margin:0 0 30px;color:#5d6379;font-size:15px;line-height:1.9}
+.division-hero .button{position:relative;z-index:2}
+.page-mark{position:absolute;right:10%;bottom:35px;color:rgba(114,88,214,.09);font:800 clamp(110px,18vw,220px)/1 var(--display);letter-spacing:-.1em;pointer-events:none}
+.page-content{padding:105px 10% 115px;background:var(--paper)}
+.page-intro{display:grid;grid-template-columns:1fr 1fr;column-gap:9%;align-items:start;margin-bottom:48px}
+.page-intro .section-kicker{grid-column:1/-1;margin-bottom:27px}
+.page-intro h2,.page-band h2{margin:0;font-size:clamp(38px,5vw,61px);line-height:1.2;letter-spacing:-.055em}
+.page-intro h2 em,.page-band h2 em{font-style:normal;color:var(--purple)}
+.page-intro>p:last-child{max-width:510px;margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.9}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.service-grid article{min-height:205px;padding:27px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.service-grid article>span{color:var(--purple);font-size:9px;font-weight:700;letter-spacing:.14em}
+.service-grid h3{margin:19px 0 9px;font-size:22px;letter-spacing:-.045em}
+.service-grid article p{max-width:480px;margin:0;color:var(--muted);font-size:13px;line-height:1.85}
+.page-band{padding:85px 10%;background:#f0eff7}
+.page-band .section-kicker{margin-bottom:25px}
+.page-band h2{max-width:700px}
+.page-band>p:not(.section-kicker){max-width:650px;margin:22px 0 5px;color:#666b80;font-size:14px;line-height:1.9}
+.page-band .underlined-link{margin-top:22px}
+.page-note{padding:85px 10% 95px}
+.page-note h2{max-width:700px;margin:0 0 15px;font:600 clamp(25px,3vw,36px)/1.3 var(--display);letter-spacing:-.04em}
+.page-note>p{max-width:720px;margin:0 0 25px;color:var(--muted);font-size:13px;line-height:1.9}
+body[data-theme="dark"] .division-hero{background:radial-gradient(ellipse at 78% 42%,rgba(111,91,194,.22),transparent 35%),linear-gradient(115deg,#101225,#17182f 60%,#20203d);color:#fff}
+body[data-theme="dark"] .page-overline{color:#aaa6c3}
+body[data-theme="dark"] .page-lead{color:#c4c2d2}
+body[data-theme="dark"] .page-content,body[data-theme="dark"] .page-note{background:#15172c;color:#f3f1fb}
+body[data-theme="dark"] .page-intro>p:last-child,body[data-theme="dark"] .service-grid article p,body[data-theme="dark"] .page-note>p{color:#b7b5c9}
+body[data-theme="dark"] .service-grid{border-color:rgba(255,255,255,.14)}
+body[data-theme="dark"] .service-grid article{border-color:rgba(255,255,255,.14)}
+body[data-theme="dark"] .page-band{background:#1b1d36;color:#f3f1fb}
+body[data-theme="dark"] .page-band>p:not(.section-kicker){color:#b7b5c9}
+@media(max-width:760px){
+.division-page{padding-top:72px}
+.division-hero{min-height:560px;padding:88px 7% 80px}
+.division-hero h1{font-size:clamp(43px,10vw,62px);line-height:1.2}
+.page-lead{font-size:14px}
+.page-mark{right:6%;bottom:20px;font-size:125px}
+.page-content{padding:78px 7% 85px}
+.page-intro{grid-template-columns:1fr;gap:19px;margin-bottom:30px}
+.page-intro .section-kicker{margin-bottom:5px}
+.page-intro>p:last-child{margin:0}
+.service-grid{grid-template-columns:1fr}
+.service-grid article{min-height:0;padding:24px 20px}
+.page-band{padding:70px 7%}
+.page-note{padding:70px 7% 78px}
+}
