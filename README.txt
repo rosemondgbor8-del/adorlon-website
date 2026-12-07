@@ -19,3 +19,6 @@ Important notes
 - The public discovery library is not implemented in this version; it can be added when a.Dorlon has verified discoveries ready to publish.
 - Keep the assets folder beside index.html, style.css and script.js.
 - Google Fonts require an internet connection; fallback fonts are available.
+
+Deployment note
+- GitHub is the source repository for the Cloudflare-connected deployment. Changes pushed to the main branch should trigger a new deployment.
