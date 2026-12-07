@@ -76,7 +76,12 @@ try { savedTheme = localStorage.getItem("adorlon-theme") || "light"; } catch (_)
 
 function updateLogoAssets(theme) {
   document.querySelectorAll(".theme-logo, .watermark-image").forEach((img) => {
-    const lightSrc = img.dataset.lightSrc || img.getAttribute("src");
+    // Capture the original light-mode path once, before the first theme swap.
+    // Otherwise switching back from dark mode can mistakenly reuse the dark logo.
+    if (!img.dataset.originalLightSrc) {
+      img.dataset.originalLightSrc = img.dataset.lightSrc || img.getAttribute("src");
+    }
+    const lightSrc = img.dataset.lightSrc || img.dataset.originalLightSrc;
     const darkSrc = img.dataset.darkSrc || "assets/adorlon-logo-dark.png";
     img.src = theme === "dark" ? darkSrc : lightSrc;
   });
