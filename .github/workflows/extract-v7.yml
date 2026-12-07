@@ -2,9 +2,7 @@ name: Extract V7 website files
 
 on:
   push:
-    paths:
-      - 'adorlon_website_foundation_v7.zip'
-      - '.github/workflows/extract-v7.yml'
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,15 +14,11 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Extract website into repository root
         run: |
           python - <<'PY'
           import zipfile
           from pathlib import Path
-
           archive = Path("adorlon_website_foundation_v7.zip")
           with zipfile.ZipFile(archive) as z:
               root = "adorlon_website_foundation_v7/"
@@ -32,13 +26,11 @@ jobs:
                   if item.is_dir() or not item.filename.startswith(root):
                       continue
                   relative = item.filename[len(root):]
-                  if not relative:
-                      continue
-                  destination = Path(relative)
-                  destination.parent.mkdir(parents=True, exist_ok=True)
-                  destination.write_bytes(z.read(item))
+                  if relative:
+                      destination = Path(relative)
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      destination.write_bytes(z.read(item))
           PY
-
       - name: Commit extracted website files
         run: |
           git config user.name "github-actions[bot]"
