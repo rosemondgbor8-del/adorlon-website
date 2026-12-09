@@ -3,6 +3,15 @@
 .division-hero{position:relative;isolation:isolate;overflow:hidden;min-height:550px;padding:100px 10% 95px;background:linear-gradient(120deg,#f5f6fb 0%,#e9edf6 70%,#e5e9f5 100%);color:var(--navy)}
 .division-hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(55,62,104,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(55,62,104,.045) 1px,transparent 1px);background-size:86px 86px}
 
+/* Consistent full-logo watermarks in each major division-page section */
+.division-section-watermark{position:absolute;z-index:0;pointer-events:none;width:clamp(180px,19vw,245px);right:6%;top:14%;opacity:.075;animation:logo-bounce 3.6s ease-in-out infinite}
+.division-section-watermark .watermark-image{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:1536/559}
+.page-content,.page-band,.page-note{position:relative;isolation:isolate;overflow:hidden}
+.page-content>*:not(.division-section-watermark),.page-band>*:not(.division-section-watermark),.page-note>*:not(.division-section-watermark){position:relative;z-index:1}
+.page-band .division-section-watermark{opacity:.065;right:7%;top:18%}
+.page-note .division-section-watermark{opacity:.07;right:7%;top:16%}
+body[data-theme="dark"] .division-section-watermark{opacity:.105}
+
 /* Full supplied brand artwork, matching the subtle animated V7 watermark */
 .division-watermark{position:absolute;z-index:0;pointer-events:none;width:clamp(220px,25vw,330px);right:6%;top:25%;opacity:.105;animation:logo-bounce 3.6s ease-in-out infinite}
 .division-watermark .watermark-image{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:1536/559}
@@ -46,7 +55,7 @@ body[data-theme="dark"] .page-band>p:not(.section-kicker){color:#b7b5c9}
 .division-hero{min-height:560px;padding:88px 7% 80px}
 .division-hero h1{font-size:clamp(43px,10vw,62px);line-height:1.2}.division-watermark{width:190px;right:2%;top:15%;opacity:.075}body[data-theme="dark"] .division-watermark{opacity:.11}
 .page-lead{font-size:14px}
-.page-mark{right:6%;bottom:20px;font-size:125px}
+.page-mark{right:6%;bottom:20px;font-size:125px}.division-section-watermark{width:150px;right:2%;top:7%;opacity:.055}.page-band .division-section-watermark,.page-note .division-section-watermark{right:2%;top:8%;opacity:.05}body[data-theme="dark"] .division-section-watermark{opacity:.075}
 .page-content{padding:78px 7% 85px}
 .page-intro{grid-template-columns:1fr;gap:19px;margin-bottom:30px}
 .page-intro .section-kicker{margin-bottom:5px}
