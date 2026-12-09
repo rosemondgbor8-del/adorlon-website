@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adorlon-website.adorlon.workers.dev/sitemap.xml
+Sitemap: https://adorlon-website.pages.dev/sitemap.xml
