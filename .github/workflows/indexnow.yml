@@ -1,0 +1,35 @@
+name: Notify search engines with IndexNow
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  submit-updated-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit a.Dorlon pages to IndexNow
+        env:
+          INDEXNOW_KEY: 6c31ecb4f0b52cc055edd67582773014
+        run: |
+          cat > payload.json <<'JSON'
+          {
+            "host": "adorlon-website.pages.dev",
+            "key": "${INDEXNOW_KEY}",
+            "keyLocation": "https://adorlon-website.pages.dev/6c31ecb4f0b52cc055edd67582773014.txt",
+            "urlList": [
+              "https://adorlon-website.pages.dev/",
+              "https://adorlon-website.pages.dev/intelligence/",
+              "https://adorlon-website.pages.dev/impact/",
+              "https://adorlon-website.pages.dev/partnerships/"
+            ]
+          }
+          JSON
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @payload.json
