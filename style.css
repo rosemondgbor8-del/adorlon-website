@@ -21,3 +21,7 @@ body[data-theme="dark"]{background:#111326;color:#f3f1fb}body[data-theme="dark"]
 
 /* Direct contact options */
 .contact-options{display:flex;flex-direction:column;align-items:flex-start;gap:11px;margin-top:28px;font-size:13px;color:#515770}.contact-options a{color:var(--purple);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}.contact-options p{margin:0;color:#62677d;font-size:11px;line-height:1.7}body[data-theme="dark"] .contact-options,body[data-theme="dark"] .contact-options p{color:#c3c0d2}body[data-theme="dark"] .contact-options a{color:#c4b7ff}
+
+
+/* Formspree anti-spam honeypot: kept off-screen for real visitors. */
+.form-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;}
