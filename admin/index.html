@@ -150,6 +150,11 @@
       $("projectForm").reset();$("division").value="impact";$("priority").value="normal";message("projectStatus","Project created successfully.","ok");await loadProjects();
     });
 
+    const themeToggle=document.querySelector(".theme-toggle"),themeLabel=themeToggle?.querySelector(".theme-label"),themeIcon=themeToggle?.querySelector(".theme-icon");
+    let savedTheme="light";try{savedTheme=localStorage.getItem("adorlon-theme")||"light";}catch(_){}
+    function applyTheme(theme){const dark=theme==="dark";document.body.dataset.theme=dark?"dark":"light";if(themeToggle){themeToggle.setAttribute("aria-pressed",String(dark));themeToggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");}if(themeLabel)themeLabel.textContent=dark?"Light mode":"Dark mode";if(themeIcon)themeIcon.textContent=dark?"☼":"☾";document.querySelectorAll(".theme-logo").forEach(img=>img.src=dark?img.dataset.darkSrc:"../assets/adorlon-logo-transparent.png");document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#111326":"#eef1f8");}
+    applyTheme(savedTheme==="dark"?"dark":"light");
+    themeToggle?.addEventListener("click",()=>{const next=document.body.dataset.theme==="dark"?"light":"dark";applyTheme(next);try{localStorage.setItem("adorlon-theme",next);}catch(_){}});
     (async()=>{
       if(SUPABASE_PUBLISHABLE_KEY==="ADD_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE"){
         showLogin();$("loginBtn").disabled=true;message("loginStatus","Setup needed: add the Supabase publishable key to this file before signing in.","error");return;
