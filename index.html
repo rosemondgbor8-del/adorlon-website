@@ -149,13 +149,15 @@
         <div class="contact-watermark watermark-bounce" aria-hidden="true"><img class="watermark-image" src="assets/adorlon-logo-transparent.png" data-dark-src="assets/adorlon-logo-dark.png" alt=""></div>
         <div class="contact-grid">
           <div class="contact-copy reveal"><p class="section-kicker">05 / START A CONVERSATION</p><h2>Have an opportunity<br>in <em>mind?</em></h2><p>Whether you are exploring a business question, developing an initiative or seeking a meaningful partnership, tell us what you are working towards.</p><span class="contact-footnote">Focused research. Relevant discoveries. Clear information.</span><div class="contact-options"><span class="footer-label">CONTACT a.DORLON DIRECTLY</span><a href="mailto:adorlon.contact@gmail.com">adorlon.contact@gmail.com</a><a href="https://wa.me/233505349572" target="_blank" rel="noopener noreferrer">WhatsApp: +233 505 349 572 ↗</a><p>Choose whichever contact method is more convenient for you.</p></div></div>
-          <form class="contact-form reveal" id="enquiry-form" novalidate>
-            <label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="How should we address you?" required>
-            <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <form class="contact-form reveal" id="enquiry-form" action="https://formspree.io/f/xpprlpob" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New a.Dorlon website enquiry">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="form-honeypot">
+            <label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="How should we address you?" required>
+            <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
             <label for="interest">What would you like to enquire about?</label><select id="interest" name="interest" required><option value="">Select an area</option><option>Intelligence</option><option>Impact</option><option>Partnerships</option><option>General enquiry</option></select>
-            <label for="message">A little about your enquiry</label><textarea id="message" name="message" rows="4" placeholder="Tell us what you have in mind..." required></textarea>
-            <button class="button button-primary form-submit" type="submit">Validate enquiry <span>↗</span></button>
-            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite">This initial form is a front-end demonstration. It does not send or store your information yet.</p>
+            <label for="message">A little about your enquiry</label><textarea id="message" name="message" rows="4" maxlength="5000" placeholder="Tell us what you have in mind..." required></textarea>
+            <button class="button button-primary form-submit" type="submit">Send enquiry <span>↗</span></button>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite">Your enquiry will be sent securely to the a.Dorlon contact inbox. Please do not include passwords, payment details or confidential documents.</p>
           </form>
         </div>
       </section>
