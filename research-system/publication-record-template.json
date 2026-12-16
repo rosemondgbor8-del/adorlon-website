@@ -1,0 +1,25 @@
+{
+  "id": "replace-with-stable-id",
+  "title": "Replace with an accurate title",
+  "summary": "Original concise summary of the research and its value to readers.",
+  "division": "intelligence",
+  "category": "replace-with-category",
+  "type": "research",
+  "tags": [],
+  "url": "/discoveries/replace-with-stable-id/",
+  "published": false,
+  "published_at": null,
+  "updated_at": null,
+  "last_reviewed_at": null,
+  "next_review_at": null,
+  "status": "under_review",
+  "evidence_labels": ["verified-fact", "adorlon-analysis"],
+  "sources": [],
+  "limitations": [],
+  "update_history": [],
+  "editorial_approval": {
+    "verifier": null,
+    "editor": null,
+    "approved_at": null
+  }
+}
