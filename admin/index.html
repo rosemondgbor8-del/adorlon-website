@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <style>
-    body{min-height:100vh;background:var(--paper);color:var(--ink)}
+    body{min-height:100vh;background:linear-gradient(120deg,#f5f6fb 0%,#eef1f8 65%,#e9edf6 100%);color:var(--ink);position:relative;isolation:isolate}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42;background-image:linear-gradient(rgba(55,62,104,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(55,62,104,.045) 1px,transparent 1px);background-size:86px 86px;mask-image:linear-gradient(90deg,black,transparent 95%)}body:after{content:"";position:fixed;z-index:-1;pointer-events:none;width:min(34vw,390px);aspect-ratio:1536/559;right:5%;top:28%;background:url("../assets/adorlon-logo-transparent.png") center/contain no-repeat;opacity:.055}
     .wrap{width:min(1120px,calc(100% - 36px));margin:auto;padding:0 0 45px}
     .top{min-height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 1px}
     .brand img{display:block;width:145px;max-height:54px;object-fit:contain}
@@ -32,7 +32,7 @@
     .hidden{display:none!important}.project{padding:16px 0;border-bottom:1px solid var(--line)}.project h3{font-size:17px;margin:0 0 7px}
     .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{font-size:11px;border:1px solid var(--line);padding:5px 9px;color:var(--purple);text-transform:capitalize}
     footer{margin-top:35px;border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--muted)}
-    body[data-theme="dark"]{background:#15172c;color:#f3f1fb}body[data-theme="dark"] h1,body[data-theme="dark"] h2,body[data-theme="dark"] h3,body[data-theme="dark"] label{color:#f3f1fb}
+    body[data-theme="dark"]{background:radial-gradient(ellipse at 78% 42%,rgba(111,91,194,.18),transparent 35%),linear-gradient(115deg,#101225,#17182f 60%,#20203d);color:#f3f1fb}body[data-theme="dark"]:before{opacity:.22}body[data-theme="dark"]:after{opacity:.075}body[data-theme="dark"] h1,body[data-theme="dark"] h2,body[data-theme="dark"] h3,body[data-theme="dark"] label{color:#f3f1fb}
     body[data-theme="dark"] .panel{background:#1b1d36;border-color:rgba(255,255,255,.14)}
     body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#15172c;color:#f3f1fb;border-color:rgba(255,255,255,.2)}
     body[data-theme="dark"] .top{border-color:rgba(255,255,255,.14)}body[data-theme="dark"] .secondary{color:#f3f1fb}
@@ -98,7 +98,8 @@
     // The publishable key is designed for browser use. Never put a secret/service_role key here.
     const SUPABASE_URL = "https://propqajwdplxfkheolsx.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Vh7zocKI0JyIy4HJK0CIpQ_PU9FA67w";
-    const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);\n    const RESET_REDIRECT = "https://adorlon-website.pages.dev/admin/update-password/";
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const RESET_REDIRECT = "https://adorlon-website.pages.dev/admin/update-password/";
 
     const $ = (id) => document.getElementById(id);
     const loginView = $("loginView"), deskView = $("deskView"), logoutBtn = $("logoutBtn");
