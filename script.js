@@ -52,16 +52,60 @@ document.querySelectorAll("[data-interest]").forEach((link) => link.addEventList
 const enquiryForm = document.querySelector("#enquiry-form");
 const feedback = document.querySelector("#form-feedback");
 if (enquiryForm && feedback) {
-  enquiryForm.addEventListener("submit", (event) => {
+  enquiryForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
     if (!enquiryForm.checkValidity()) {
       enquiryForm.reportValidity();
       feedback.textContent = "Please complete the required fields with a valid email address.";
       feedback.className = "form-feedback error";
       return;
     }
-    feedback.textContent = "Your details passed the form checks. This demonstration is not connected to an inbox, so nothing has been sent or stored.";
-    feedback.className = "form-feedback success";
+
+    const submitButton = enquiryForm.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton ? submitButton.innerHTML : "";
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-busy", "true");
+      submitButton.textContent = "Sending...";
+    }
+    feedback.textContent = "Sending your enquiry securely. Please wait...";
+    feedback.className = "form-feedback";
+
+    try {
+      const formData = new FormData(enquiryForm);
+      formData.append("_replyto", formData.get("email"));
+
+      const response = await fetch(enquiryForm.action, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" }
+      });
+
+      let result = {};
+      try { result = await response.json(); } catch (_) {}
+
+      if (response.ok) {
+        enquiryForm.reset();
+        feedback.textContent = "Thank you. Your enquiry has been sent successfully. a.Dorlon will respond using the email address you provided.";
+        feedback.className = "form-feedback success";
+      } else {
+        const details = Array.isArray(result.errors)
+          ? result.errors.map((item) => item.message).filter(Boolean).join(" ")
+          : "";
+        feedback.textContent = details || "We couldn't send your enquiry just now. Please try again or contact us directly by email or WhatsApp.";
+        feedback.className = "form-feedback error";
+      }
+    } catch (_) {
+      feedback.textContent = "We couldn't connect to the enquiry service. Please check your internet connection and try again, or contact us directly by email or WhatsApp.";
+      feedback.className = "form-feedback error";
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+        submitButton.innerHTML = originalButtonText;
+      }
+    }
   });
 }
 
