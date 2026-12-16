@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#11152d">
+  <title>Research Desk | a.Dorlon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#101329;--panel:#191e3b;--panel2:#20264a;--ink:#f5f5ff;--muted:#aeb4d0;--line:rgba(208,211,255,.14);--purple:#9b7bff;--lav:#c9baff;--good:#9de2c1;--bad:#ffb5c0}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,rgba(119,82,224,.18),transparent 32%),var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;min-height:100vh}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto;padding:34px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+    .brand{font:800 24px Syne,sans-serif;letter-spacing:-1px}.brand span{color:var(--purple)}.tag{font-size:11px;letter-spacing:2px;color:var(--lav);margin-top:5px}
+    .top-right{display:flex;align-items:center;gap:12px}.badge{font-size:12px;color:var(--good);border:1px solid rgba(157,226,193,.28);border-radius:30px;padding:7px 11px}
+    h1,h2,h3{font-family:Syne,sans-serif;letter-spacing:-.5px}h1{font-size:clamp(30px,5vw,48px);margin:34px 0 8px}h2{font-size:23px;margin:0 0 8px}p{color:var(--muted);line-height:1.65}
+    .intro{max-width:700px;margin-bottom:28px}.panel{background:linear-gradient(145deg,rgba(255,255,255,.035),transparent),var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 55px rgba(0,0,0,.16)}
+    .login{max-width:470px;margin:52px auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.layout{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+    label{display:block;color:#d9dcf3;font-size:13px;font-weight:600;margin:16px 0 7px}input,select,textarea{width:100%;background:#10152e;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(155,123,255,.13)}textarea{min-height:112px;resize:vertical}
+    button,.button{border:0;border-radius:10px;background:linear-gradient(100deg,#7757db,#a18aff);color:white;font:700 14px "DM Sans",sans-serif;padding:13px 18px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:var(--panel2);border:1px solid var(--line)}.wide{width:100%;margin-top:18px}
+    .note{font-size:12px;color:var(--muted)}.status{min-height:22px;font-size:13px;margin-top:12px;color:var(--lav)}.status.error{color:var(--bad)}.status.ok{color:var(--good)}
+    .hidden{display:none!important}.project{padding:16px 0;border-bottom:1px solid var(--line)}.project:last-child{border-bottom:0}.project h3{font-size:17px;margin:0 0 7px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:5px 9px;color:var(--lav);text-transform:capitalize}.empty{padding:24px 0;color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.small{font-size:12px;color:var(--muted)}footer{margin-top:35px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:#858dab}
+    @media(max-width:760px){.layout,.grid{grid-template-columns:1fr}.wrap{width:min(100% - 26px,600px);padding-top:22px}.top{align-items:flex-start}.badge{display:none}.panel{padding:19px}.login{margin:35px auto}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div><div class="brand">a<span>.</span>Dorlon</div><div class="tag">PRIVATE RESEARCH DESK</div></div>
+      <div class="top-right"><span class="badge">Restricted workspace</span><button id="logoutBtn" class="secondary hidden" type="button">Sign out</button></div>
+    </header>
+
+    <section id="loginView" class="panel login">
+      <p class="tag">ADMINISTRATOR ACCESS</p>
+      <h1 style="font-size:34px;margin-top:10px">Welcome back.</h1>
+      <p>Sign in to manage a.Dorlon research projects. Access is limited to active, authorised research members.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label><input id="email" type="email" autocomplete="username" required value="adorlon.contact@gmail.com">
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+        <button id="loginBtn" class="wide" type="submit">Sign in to Research Desk ↗</button>
+      </form>
+      <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+      <p class="note">This is a private work area. Do not share your sign-in details.</p>
+    </section>
+
+    <main id="deskView" class="hidden">
+      <h1>Research Desk</h1>
+      <p class="intro">A single workspace for developing, documenting and reviewing discoveries across a.Dorlon's three divisions.</p>
+      <div class="layout">
+        <section class="panel">
+          <h2>Start a research project</h2>
+          <p class="small">Create a project brief. You can add sources and evidence in the next build stage.</p>
+          <form id="projectForm">
+            <label for="title">Project title *</label><input id="title" maxlength="180" required placeholder="e.g. Digital skills access for rural youth">
+            <div class="grid">
+              <div><label for="division">Division *</label><select id="division" required><option value="impact">Impact</option><option value="intelligence">Intelligence</option><option value="partnerships">Partnerships</option></select></div>
+              <div><label for="priority">Priority</label><select id="priority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
+            </div>
+            <label for="question">Main research question *</label><textarea id="question" maxlength="5000" required placeholder="What exactly should this research establish or discover?"></textarea>
+            <div class="grid">
+              <div><label for="topic">Topic</label><input id="topic" maxlength="160" placeholder="e.g. Digital inclusion"></div>
+              <div><label for="geography">Geography</label><input id="geography" maxlength="160" placeholder="e.g. Ghana"></div>
+            </div>
+            <label for="purpose">Purpose / intended use</label><textarea id="purpose" maxlength="3000" placeholder="Who will use the findings, and for what decision?"></textarea>
+            <button id="createBtn" class="wide" type="submit">Create research project ↗</button>
+          </form>
+          <div id="projectStatus" class="status" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head"><div><h2>Research projects</h2><div class="small">Your authorised project workspace</div></div><button id="refreshBtn" class="secondary" type="button">Refresh</button></div>
+          <div id="projectList"><div class="empty">Loading projects…</div></div>
+          <div id="listStatus" class="status" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+    <footer> a.Dorlon · Research, discovery, development and connection. <span style="float:right">Private workspace</span></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // The publishable key is designed for browser use. Never put a secret/service_role key here.
+    const SUPABASE_URL = "https://propqajwdplxfkheolsx.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "ADD_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const $ = (id) => document.getElementById(id);
+    const loginView = $("loginView"), deskView = $("deskView"), logoutBtn = $("logoutBtn");
+    function message(id, text, type="") { const el=$(id); el.textContent=text; el.className="status"+(type?" "+type:""); }
+    function showLogin(){loginView.classList.remove("hidden");deskView.classList.add("hidden");logoutBtn.classList.add("hidden");}
+    function showDesk(){loginView.classList.add("hidden");deskView.classList.remove("hidden");logoutBtn.classList.remove("hidden");}
+
+    async function verifyMember(user){
+      const {data,error}=await client.from("research_members").select("role,active").eq("user_id",user.id).maybeSingle();
+      if(error) throw error;
+      if(!data || !data.active) throw new Error("This account is not an active a.Dorlon research member. Contact the administrator.");
+      if(data.role!=="admin") throw new Error("This first version of the Research Desk is restricted to the administrator account.");
+      return data;
+    }
+
+    async function loadProjects(){
+      $("projectList").innerHTML='<div class="empty">Loading projects…</div>';
+      const {data,error}=await client.from("research_projects").select("id,title,division,topic,geography,priority,status,created_at").order("created_at",{ascending:false});
+      if(error){$("projectList").innerHTML="";message("listStatus",error.message,"error");return;}
+      message("listStatus","");
+      if(!data.length){$("projectList").innerHTML='<div class="empty">No research projects yet. Create your first project using the form.</div>';return;}
+      $("projectList").innerHTML=data.map(p=>'<article class="project"><h3>'+escapeHtml(p.title)+'</h3><div class="small">'+escapeHtml(p.topic||"No topic added")+(p.geography?" · "+escapeHtml(p.geography):"")+'</div><div class="meta"><span class="chip">'+escapeHtml(p.division)+'</span><span class="chip">'+escapeHtml(p.status)+'</span><span class="chip">'+escapeHtml(p.priority)+'</span></div></article>').join("");
+    }
+    function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+    async function enterDesk(user){
+      try{await verifyMember(user);showDesk();await loadProjects();}
+      catch(e){await client.auth.signOut();showLogin();message("loginStatus",e.message,"error");}
+    }
+
+    $("loginForm").addEventListener("submit",async e=>{
+      e.preventDefault();const btn=$("loginBtn");btn.disabled=true;message("loginStatus","Signing in…");
+      const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+      btn.disabled=false;
+      if(error){message("loginStatus",error.message,"error");return;}
+      await enterDesk(data.user);
+    });
+    logoutBtn.addEventListener("click",async()=>{await client.auth.signOut();showLogin();message("loginStatus","You have signed out.","ok");});
+    $("refreshBtn").addEventListener("click",loadProjects);
+
+    $("projectForm").addEventListener("submit",async e=>{
+      e.preventDefault();const btn=$("createBtn");btn.disabled=true;message("projectStatus","Saving project…");
+      const {data:{user}}=await client.auth.getUser();
+      if(!user){btn.disabled=false;showLogin();message("loginStatus","Please sign in again.","error");return;}
+      const payload={title:$("title").value.trim(),division:$("division").value,research_question:$("question").value.trim(),topic:$("topic").value.trim()||null,geography:$("geography").value.trim()||null,purpose:$("purpose").value.trim()||null,priority:$("priority").value,owner_id:user.id};
+      const {error}=await client.from("research_projects").insert(payload);
+      btn.disabled=false;
+      if(error){message("projectStatus",error.message,"error");return;}
+      $("projectForm").reset();$("division").value="impact";$("priority").value="normal";message("projectStatus","Project created successfully.","ok");await loadProjects();
+    });
+
+    (async()=>{
+      if(SUPABASE_PUBLISHABLE_KEY==="ADD_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE"){
+        showLogin();$("loginBtn").disabled=true;message("loginStatus","Setup needed: add the Supabase publishable key to this file before signing in.","error");return;
+      }
+      const {data:{session}}=await client.auth.getSession();
+      if(session?.user) await enterDesk(session.user); else showLogin();
+      client.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});
+    })();
+  </script>
+</body>
+</html>
