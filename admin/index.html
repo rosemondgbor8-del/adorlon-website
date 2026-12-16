@@ -8,29 +8,42 @@
   <title>Research Desk | a.Dorlon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <style>
-    :root{color-scheme:dark;--bg:#101329;--panel:#191e3b;--panel2:#20264a;--ink:#f5f5ff;--muted:#aeb4d0;--line:rgba(208,211,255,.14);--purple:#9b7bff;--lav:#c9baff;--good:#9de2c1;--bad:#ffb5c0}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,rgba(119,82,224,.18),transparent 32%),var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;min-height:100vh}
-    .wrap{width:min(1120px,calc(100% - 36px));margin:auto;padding:34px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:24px;border-bottom:1px solid var(--line)}
-    .brand{font:800 24px Syne,sans-serif;letter-spacing:-1px}.brand span{color:var(--purple)}.tag{font-size:11px;letter-spacing:2px;color:var(--lav);margin-top:5px}
-    .top-right{display:flex;align-items:center;gap:12px}.badge{font-size:12px;color:var(--good);border:1px solid rgba(157,226,193,.28);border-radius:30px;padding:7px 11px}
-    h1,h2,h3{font-family:Syne,sans-serif;letter-spacing:-.5px}h1{font-size:clamp(30px,5vw,48px);margin:34px 0 8px}h2{font-size:23px;margin:0 0 8px}p{color:var(--muted);line-height:1.65}
-    .intro{max-width:700px;margin-bottom:28px}.panel{background:linear-gradient(145deg,rgba(255,255,255,.035),transparent),var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 55px rgba(0,0,0,.16)}
-    .login{max-width:470px;margin:52px auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.layout{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
-    label{display:block;color:#d9dcf3;font-size:13px;font-weight:600;margin:16px 0 7px}input,select,textarea{width:100%;background:#10152e;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(155,123,255,.13)}textarea{min-height:112px;resize:vertical}
-    button,.button{border:0;border-radius:10px;background:linear-gradient(100deg,#7757db,#a18aff);color:white;font:700 14px "DM Sans",sans-serif;padding:13px 18px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:var(--panel2);border:1px solid var(--line)}.wide{width:100%;margin-top:18px}
-    .note{font-size:12px;color:var(--muted)}.status{min-height:22px;font-size:13px;margin-top:12px;color:var(--lav)}.status.error{color:var(--bad)}.status.ok{color:var(--good)}
-    .hidden{display:none!important}.project{padding:16px 0;border-bottom:1px solid var(--line)}.project:last-child{border-bottom:0}.project h3{font-size:17px;margin:0 0 7px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:5px 9px;color:var(--lav);text-transform:capitalize}.empty{padding:24px 0;color:var(--muted)}
-    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.small{font-size:12px;color:var(--muted)}footer{margin-top:35px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:#858dab}
-    @media(max-width:760px){.layout,.grid{grid-template-columns:1fr}.wrap{width:min(100% - 26px,600px);padding-top:22px}.top{align-items:flex-start}.badge{display:none}.panel{padding:19px}.login{margin:35px auto}}
+    body{min-height:100vh;background:var(--paper);color:var(--ink)}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto;padding:0 0 45px}
+    .top{min-height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 1px}
+    .brand img{display:block;width:145px;max-height:54px;object-fit:contain}
+    .top-right{display:flex;align-items:center;gap:12px}
+    .tag{font-size:10px;letter-spacing:.16em;color:var(--purple);font-weight:700}
+    h1,h2,h3{font-family:var(--display);color:var(--navy);letter-spacing:-.045em}
+    h1{font-size:clamp(32px,5vw,48px);margin:18px 0 10px}
+    p{color:var(--muted);line-height:1.8}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:25px;box-shadow:0 15px 40px rgba(22,25,58,.05)}
+    .login{max-width:480px;margin:55px auto}.layout{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+    label{display:block;color:var(--ink);font-size:12px;font-weight:700;margin:16px 0 7px}
+    input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:inherit}
+    textarea{min-height:110px;resize:vertical}
+    button,.button{border:1px solid var(--purple);border-radius:3px;background:var(--purple);color:#fff;font:700 12px var(--body);padding:13px 18px;cursor:pointer}
+    .secondary{background:transparent;color:var(--navy);border-color:var(--line)}.wide{width:100%;margin-top:18px}
+    .forgot{display:inline-block;margin-top:15px;padding:0;border:0;background:none;color:var(--purple);text-decoration:underline;text-underline-offset:4px;font-size:12px}
+    .note,.small{font-size:12px;color:var(--muted)}.status{min-height:22px;font-size:13px;margin-top:12px;color:var(--purple)}.status.error{color:#b43e57}.status.ok{color:#28734c}
+    .hidden{display:none!important}.project{padding:16px 0;border-bottom:1px solid var(--line)}.project h3{font-size:17px;margin:0 0 7px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{font-size:11px;border:1px solid var(--line);padding:5px 9px;color:var(--purple);text-transform:capitalize}
+    footer{margin-top:35px;border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--muted)}
+    body[data-theme="dark"]{background:#15172c;color:#f3f1fb}body[data-theme="dark"] h1,body[data-theme="dark"] h2,body[data-theme="dark"] h3,body[data-theme="dark"] label{color:#f3f1fb}
+    body[data-theme="dark"] .panel{background:#1b1d36;border-color:rgba(255,255,255,.14)}
+    body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#15172c;color:#f3f1fb;border-color:rgba(255,255,255,.2)}
+    body[data-theme="dark"] .top{border-color:rgba(255,255,255,.14)}body[data-theme="dark"] .secondary{color:#f3f1fb}
+    @media(max-width:760px){.wrap{width:calc(100% - 26px)}.top{min-height:72px}.brand img{width:122px}.top-right{gap:7px}.top-right .secondary{padding:10px;font-size:10px}.layout,.grid{grid-template-columns:1fr}.panel{padding:19px}.login{margin:35px auto}}
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="top">
-      <div><div class="brand">a<span>.</span>Dorlon</div><div class="tag">PRIVATE RESEARCH DESK</div></div>
-      <div class="top-right"><span class="badge">Restricted workspace</span><button id="logoutBtn" class="secondary hidden" type="button">Sign out</button></div>
+      <a class="brand" href="../" aria-label="a.Dorlon home"><img class="theme-logo" src="../assets/adorlon-logo-transparent.png" data-dark-src="../assets/adorlon-logo-dark.png" alt="a.Dorlon logo"></a><div class="tag">PRIVATE RESEARCH DESK</div>
+      <div class="top-right"><a class="button secondary" href="../">Visit website ↗</a><button class="theme-toggle secondary" type="button"><span class="theme-icon">☾</span><span class="theme-label">Dark mode</span></button><button id="logoutBtn" class="secondary hidden" type="button">Sign out</button></div>
     </header>
 
     <section id="loginView" class="panel login">
@@ -42,7 +55,7 @@
         <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
         <button id="loginBtn" class="wide" type="submit">Sign in to Research Desk ↗</button>
       </form>
-      <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+      <div id="loginStatus" class="status" role="status" aria-live="polite"></div><button id="forgotBtn" class="forgot" type="button">Forgot your password?</button>
       <p class="note">This is a private work area. Do not share your sign-in details.</p>
     </section>
 
@@ -85,7 +98,7 @@
     // The publishable key is designed for browser use. Never put a secret/service_role key here.
     const SUPABASE_URL = "https://propqajwdplxfkheolsx.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Vh7zocKI0JyIy4HJK0CIpQ_PU9FA67w";
-    const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);\n    const RESET_REDIRECT = "https://adorlon-website.pages.dev/admin/update-password/";
 
     const $ = (id) => document.getElementById(id);
     const loginView = $("loginView"), deskView = $("deskView"), logoutBtn = $("logoutBtn");
@@ -123,7 +136,7 @@
       if(error){message("loginStatus",error.message,"error");return;}
       await enterDesk(data.user);
     });
-    logoutBtn.addEventListener("click",async()=>{await client.auth.signOut();showLogin();message("loginStatus","You have signed out.","ok");});
+    $("forgotBtn").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){message("loginStatus","Enter your account email address first.","error");$("email").focus();return;}const btn=$("forgotBtn");btn.disabled=true;message("loginStatus","Sending password reset email…");const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:RESET_REDIRECT});btn.disabled=false;if(error){message("loginStatus",error.message,"error");return;}message("loginStatus","If the email belongs to your account, a reset link has been sent. Check your inbox and spam folder.","ok");});\n    logoutBtn.addEventListener("click",async()=>{await client.auth.signOut();showLogin();message("loginStatus","You have signed out.","ok");});
     $("refreshBtn").addEventListener("click",loadProjects);
 
     $("projectForm").addEventListener("submit",async e=>{
