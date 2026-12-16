@@ -27,26 +27,33 @@ function renderDiscoveries(){
 fetch("../discoveries/index.json").then(response=>{if(!response.ok)throw new Error("Index unavailable");return response.json();}).then(data=>{discoveries=Array.isArray(data.items)?data.items.filter(item=>item.published===true):[];renderDiscoveries();}).catch(()=>{renderDiscoveries();});
 
 
-/* Re-observe newly rendered cards so dynamic content shares the homepage reveal motion. */
+/* Observe cards after asynchronous search results are rendered. */
 (function adorlonRevealRefresh(){
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cards = document.querySelectorAll("#discovery-results .discover-card:not(.reveal)");
-  cards.forEach(card => card.classList.add("reveal"));
-  if (reduced) {
-    cards.forEach(card => card.classList.add("is-visible"));
-    return;
+  const observe = (root) => {
+    const cards = root.querySelectorAll ? root.querySelectorAll("#discovery-results .discover-card:not(.reveal)") : [];
+    cards.forEach(card => {
+      card.classList.add("reveal");
+      if (reduced || !("IntersectionObserver" in window)) {
+        card.classList.add("is-visible");
+      } else {
+        revealObserver.observe(card);
+      }
+    });
+  };
+  const revealObserver = "IntersectionObserver" in window && !reduced
+    ? new IntersectionObserver((entries, activeObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            activeObserver.unobserve(entry.target);
+          }
+        });
+      }, {threshold:0.12})
+    : null;
+  if (results && "MutationObserver" in window) {
+    const mutationObserver = new MutationObserver(() => observe(results));
+    mutationObserver.observe(results, {childList:true,subtree:true});
   }
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries, activeObserver) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          activeObserver.unobserve(entry.target);
-        }
-      });
-    }, {threshold:0.12});
-    cards.forEach(card => observer.observe(card));
-  } else {
-    cards.forEach(card => card.classList.add("is-visible"));
-  }
+  observe(document);
 })();
