@@ -25,3 +25,28 @@ function renderDiscoveries(){
 }
 [searchInput,divisionFilter,typeFilter].forEach(control=>control?.addEventListener(control===searchInput?"input":"change",renderDiscoveries));
 fetch("../discoveries/index.json").then(response=>{if(!response.ok)throw new Error("Index unavailable");return response.json();}).then(data=>{discoveries=Array.isArray(data.items)?data.items.filter(item=>item.published===true):[];renderDiscoveries();}).catch(()=>{renderDiscoveries();});
+
+
+/* Re-observe newly rendered cards so dynamic content shares the homepage reveal motion. */
+(function adorlonRevealRefresh(){
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cards = document.querySelectorAll("#discovery-results .discover-card:not(.reveal)");
+  cards.forEach(card => card.classList.add("reveal"));
+  if (reduced) {
+    cards.forEach(card => card.classList.add("is-visible"));
+    return;
+  }
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries, activeObserver) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          activeObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    cards.forEach(card => observer.observe(card));
+  } else {
+    cards.forEach(card => card.classList.add("is-visible"));
+  }
+})();
